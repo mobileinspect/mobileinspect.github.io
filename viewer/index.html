@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The file stays in this page: no network requests are allowed (connect-src 'none'), no inline script. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>MobileInspect viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">MobileInspect <span class="muted">viewer</span></div>
+    <label class="open-btn">Open file…<input id="file" type="file" accept=".zip,.har,application/zip"></label>
+    <div id="status" class="status">Open a bug report or session export (.zip) or a .har, or drop it here.</div>
+  </header>
+  <nav id="tabs"></nav>
+  <main id="content">
+    <section class="intro">
+      <h1>Open a MobileInspect export</h1>
+      <p>Drop a <strong>bug report</strong> or <strong>session export</strong> zip from the inspector (Share, Export,
+        Tools › Report a bug, or Sessions › Export), or a <code>network.har</code>.</p>
+      <p>The file is read in this browser tab only. Nothing is uploaded: the page is static and is not allowed to make
+        network requests.</p>
+      <ul>
+        <li><strong>Report</strong>: the description, summary and annotated screenshot</li>
+        <li><strong>Network</strong>: calls with headers and bodies (JSON pretty-printed), GraphQL, mocks, WebSocket messages</li>
+        <li><strong>Console</strong>: logs with level filter and search</li>
+        <li><strong>Events</strong>: crashes, screens, lifecycle, custom and analytics events</li>
+        <li><strong>Device</strong>: app, device, runtime, session and custom info</li>
+      </ul>
+    </section>
+  </main>
+  <div class="drop-hint">Drop to open</div>
+  <script src="zip.js"></script>
+  <script src="parse.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
